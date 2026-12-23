@@ -1,0 +1,23 @@
+name: ci
+
+# Typecheck and unit tests. The live tests (npm run test:e2e) need an API key and are not run here.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - run: npm install --no-package-lock --no-audit --no-fund --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
